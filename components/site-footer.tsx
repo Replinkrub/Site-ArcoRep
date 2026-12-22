@@ -22,6 +22,7 @@ export function SiteFooter() {
           <Link prefetch={true} href="/quem-somos">Quem somos</Link>
           <Link prefetch={true} href="/catalogos">Catálogos</Link>
           <Link prefetch={true} href="/representadas">Representadas</Link>
+          <Link prefetch={true} href="/#como-comprar">Como comprar</Link>
           <Link prefetch={true} href="/#mercados">Para sua loja</Link>
           <Link prefetch={true} href="/calculadora">Calculadora de preço</Link>
           <Link prefetch={true} href="/perguntas-frequentes">Dúvidas</Link>

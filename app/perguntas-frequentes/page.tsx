@@ -10,6 +10,7 @@ import { arcoContact, catalogFaq } from "@/lib/catalog-data";
 import { attendanceUrl } from "@/lib/attendance";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/perguntas-frequentes" },
   title: "Perguntas frequentes | ARCO Representações",
   description: "Respostas sobre catálogos, cadastro, pedidos e atendimento comercial da ARCO em Pernambuco.",
 };
