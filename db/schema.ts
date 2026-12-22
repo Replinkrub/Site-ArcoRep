@@ -1,4 +1,4 @@
-import { index, sqliteTable, text } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text } from "drizzle-orm/sqlite-core";
 
 export const leads = sqliteTable("leads", {
   id: text("id").primaryKey(),
@@ -25,3 +25,12 @@ export const leads = sqliteTable("leads", {
   index("idx_leads_created_id").on(table.createdAt, table.id),
   index("idx_leads_ip_created").on(table.ipHash, table.createdAt),
 ]);
+
+export const campaignVersions = sqliteTable("campaign_versions", {
+  version: integer("version").primaryKey({ autoIncrement: true }),
+  state: text("state", {enum:["draft","review","approved"]}).notNull(),
+  content: text("content").notNull(),
+  author: text("author").notNull(),
+  editor: text("editor").notNull(),
+  createdAt: text("created_at").notNull(),
+}, table => [index("idx_campaign_state_version").on(table.state, table.version)]);

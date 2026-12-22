@@ -18,7 +18,7 @@ export function generateStaticParams() { return catalogBrands.map(brand => ({ sl
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const brand = catalogBrands.find(item => item.slug === slug);
-  return brand ? { title: `${brand.name} em Pernambuco | ARCO Representações`, description: brand.description } : { title: "Marca não encontrada | ARCO" };
+  return brand ? { title: `${brand.name} em Pernambuco | ARCO Representações`, description: brand.description, alternates: { canonical: `/representadas/${brand.slug}` } } : { title: "Marca não encontrada | ARCO" };
 }
 
 export default async function BrandPage({ params, searchParams }: Props) {

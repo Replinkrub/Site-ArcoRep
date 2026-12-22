@@ -7,12 +7,12 @@ import { ArrowRight, Building2, MapPin, Store } from "lucide-react";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { buttonVariants } from "@/components/ui/button";
-import { arcoContact } from "@/lib/catalog-data";
 import { attendanceUrl } from "@/lib/attendance";
 import { responsiveImage } from "@/lib/responsive-images";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/quem-somos" },
   title: "Quem somos | ARCO Representações",
   description:
     "Desde 2018 no varejo de Pernambuco. Conheça como a ARCO atende lojistas e indústrias, da escolha dos produtos ao planejamento da reposição.",
@@ -20,8 +20,8 @@ export const metadata: Metadata = {
 
 const proof = [
   { value: "2018", label: "início da ARCO" },
-  { value: "1.000+", label: "clientes na base comercial" },
-  { value: "5.000+", label: "itens no portfólio" },
+  { value: "PE", label: "foco de atuação comercial" },
+  { value: "B2B", label: "atendimento ao varejo e à indústria" },
 ];
 
 export default function QuemSomosPage() {
@@ -42,7 +42,7 @@ export default function QuemSomosPage() {
           </div>
         </section>
 
-        <section className={styles.proof} aria-label="Números da ARCO">
+        <section className={styles.proof} aria-label="Atuação da ARCO">
           <div className={`page-shell ${styles.proofGrid}`}>
             {proof.map((item) => (
               <article key={item.label}>
@@ -85,8 +85,7 @@ export default function QuemSomosPage() {
                   <span>Para o varejo</span>
                   <h3>Escolher com critério. Repor com planejamento.</h3>
                   <p>Primeiro mix, novas linhas ou reposição: ajudamos a avaliar o que cabe na operação e a confirmar as condições de cada marca.</p>
-                  <a className="audience-contact-link" href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer">Já tenho acesso: fazer pedido</a>
-                  <a className="audience-contact-link" href={arcoContact.registrationUrl} target="_blank" rel="noopener noreferrer">Solicitar acesso para comprar</a>
+                  <Link className="audience-contact-link" href="/#como-comprar">Ver como comprar</Link>
                 </div>
               </article>
               <article>
@@ -94,7 +93,7 @@ export default function QuemSomosPage() {
                 <div>
                   <span>Para a indústria</span>
                   <h3>Representação com leitura do ponto de venda.</h3>
-                  <p>Uma base comercial com mais de 1.000 clientes e experiência no varejo de Pernambuco para avaliar onde o portfólio pode entrar e como acompanhar a recompra.</p>
+                  <p>Avaliamos em quais tipos de loja a linha faz sentido, como apresentar o produto no ponto de venda e quais sinais acompanhar depois do primeiro pedido.</p>
                   <Link prefetch={true} className="audience-contact-link" href={attendanceUrl("industria")}>Conversar sobre representação</Link>
                 </div>
               </article>
@@ -124,7 +123,7 @@ export default function QuemSomosPage() {
             </div>
             <div className={styles.ctaActions}>
               <Link prefetch={true} href={attendanceUrl()} className={buttonVariants({ className: styles.primaryButton })}>Solicitar atendimento</Link>
-              <Link prefetch={true} href="/catalogos">Ver representadas</Link>
+              <Link prefetch={true} href="/representadas">Ver representadas</Link>
             </div>
           </div>
         </section>

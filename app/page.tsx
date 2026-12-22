@@ -1,11 +1,10 @@
+import type { Metadata } from "next";
+import { siteOrigin } from "@/lib/seo";
 
 import SiteImage from "@/components/site-image";
 import Link from "@/components/site-link";
-import {
-  ArrowRight,
-} from "lucide-react";
-
-import { BrandLogoRail } from "@/components/catalog/brand-logo-rail";
+import { Storefront } from "@/components/storefront/storefront";
+import { activeCampaign } from "@/db/campaigns";
 import { HomeMotion } from "@/components/home/home-motion";
 import { FieldVideo } from "@/components/home/field-video";
 import { PartnerPhotoGrid } from "@/components/home/partner-photo-grid";
@@ -15,12 +14,40 @@ import { arcoContact } from "@/lib/catalog-data";
 import { attendanceUrl } from "@/lib/attendance";
 import { responsiveImage } from "@/lib/responsive-images";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
 import { MarketsSection, WhyArco } from "@/components/brand-discovery";
 
+export const metadata: Metadata = {
+  title: "ARCO Representações | Representação comercial em Pernambuco",
+  alternates: { canonical: "/" },
+};
+
+const organizationData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteOrigin}/#arco`,
+      name: "ARCO Representações",
+      url: `${siteOrigin}/`,
+      logo: `${siteOrigin}/arco-logo-icon.png`,
+      description: "Representação comercial em Pernambuco para supermercados, açougues e empórios, com alimentos, acessórios e equipamentos para a seção de churrasco.",
+      areaServed: { "@type": "State", name: "Pernambuco" },
+      sameAs: [arcoContact.instagramUrl],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteOrigin}/#site`,
+      url: `${siteOrigin}/`,
+      name: "ARCO Representações",
+      inLanguage: "pt-BR",
+      publisher: { "@id": `${siteOrigin}/#arco` },
+    },
+  ],
+};
+
 const stats = [
-  { value: "1.000+", label: "clientes na base comercial" },
-  { value: "5.000+", label: "itens no portfólio" },
+  { value: "2018", label: "início da ARCO no varejo" },
+  { value: "PE", label: "foco de atuação comercial" },
 ];
 
 
@@ -207,66 +234,15 @@ const process = [
 const methodWideSizes = "700px";
 const methodPortraitSizes = "(max-width: 760px) 200px, (max-width: 959px) 50vw, 600px";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const campaign = await activeCampaign();
   return (
     <main id="inicio" className="itgen-home min-h-screen">
       <HomeMotion />
-      <SiteHeader variant="home" />
-
-      <section className="home-hero" aria-labelledby="home-hero-title" data-scroll-scene="hero">
-        <div className="home-header-clearance" aria-hidden="true" />
-        <SiteImage
-          src="/category-execution.webp"
-          srcSet="/category-execution-768.webp 768w, /category-execution-1024.webp 1024w, /category-execution.webp 1600w"
-          sizes="(max-width: 640px) 1200px, 100vw"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          alt="Seção churrasco em loja, com temperos Cantagallo e acessórios expostos em prateleiras"
-          className="home-hero-image home-hero-image--retail"
-        />
-        <div className="home-hero-overlay" />
-        <div className="home-hero-grid" aria-hidden="true" />
-
-        <div className="page-shell home-hero-content">
-          <p className="home-kicker home-kicker--light" data-header-anchor>Representação comercial em Pernambuco</p>
-          <h1 id="home-hero-title">
-            O mix certo para a seção churrasco da sua loja.
-          </h1>
-          <p>
-            Alimentos, acessórios e equipamentos para supermercados, açougues e empórios. A ARCO ajuda a escolher os produtos e acompanha a reposição.
-          </p>
-          <div className="home-hero-actions">
-            <Button asChild className="home-button home-button--primary">
-              <Link href="/catalogos">Ver todos os catálogos</Link>
-            </Button>
-            <a href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", className: "home-button home-button--ghost" })}>Já tenho acesso: fazer pedido</a>
-          </div>
-          <div className="home-hero-access"><a href={arcoContact.registrationUrl} target="_blank" rel="noopener noreferrer">Solicitar acesso para comprar</a><Link href="/representadas">Conhecer as representadas</Link></div>
-          <small className="home-hero-eligibility">Desde 2018 em Pernambuco · Atendimento a empresas com CNPJ.</small>
-        </div>
-
-        <div className="home-hero-marker">
-          <span>01</span>
-          <i />
-          <small>Especialistas na seção churrasco</small>
-        </div>
-      </section>
-
-      <section id="portfolio" className="home-portfolio home-section" data-reveal="fade">
-        <div className="page-shell">
-          <header className="home-centered-heading">
-            <p className="home-kicker"><span /> Representadas <span /></p>
-            <h2>Do tempero ao equipamento.</h2>
-            <p>Conheça as linhas de cada representada ou acesse diretamente todos os catálogos.</p>
-          </header>
-        </div>
-        <BrandLogoRail variant="home" />
-        <div className="page-shell home-portfolio-link">
-          <Link prefetch={true} href="/representadas">Conhecer as representadas <ArrowRight aria-hidden="true" /></Link>
-          <Link prefetch={true} href="/catalogos">Ver todos os catálogos <ArrowRight aria-hidden="true" /></Link>
-        </div>
-      </section>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData).replace(/</g, "\\u003c") }} />
+      <Storefront campaign={campaign} />
 
       <MarketsSection />
 
@@ -332,7 +308,7 @@ export default function Home() {
               </figure>
               <figure className="home-about-evidence-photo home-about-evidence-photo--display">
                 <span className="home-about-evidence-photo-window">
-                  <SiteImage src="/field/exposicao-original.webp" {...responsiveImage("/field/exposicao-original.webp", "(max-width: 760px) 63vw, (max-width: 900px) 390px, 420px")} alt="Produtos para churrasco organizados na seção de supermercado" width={455} height={568} loading="lazy" decoding="async" />
+                  <SiteImage src="/field/secao-churrasco-poster.jpg" alt="Prateleira com sais, molhos e temperos organizados na seção churrasco" width={576} height={1024} loading="lazy" decoding="async" />
                 </span>
                 <figcaption>Exposição no PDV</figcaption>
               </figure>
@@ -346,7 +322,7 @@ export default function Home() {
               Nossa experiência vem de acompanhar o que a loja compra, como expõe e quando precisa repor. É essa leitura que orienta o atendimento da ARCO em Pernambuco.
             </p>
             <WhyArco compact />
-            <div className="home-about-stats" aria-label="Números da ARCO">
+            <div className="home-about-stats" aria-label="Atuação da ARCO">
               {stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span></div>)}
             </div>
             <div className="home-about-actions">
@@ -379,7 +355,7 @@ export default function Home() {
         <div className="page-shell home-closing-grid">
           <div>
             <h2>Encontre o mix para sua loja.</h2>
-            <p className="home-closing-description">Conheça as marcas para o primeiro pedido, novas linhas ou reposição. Já tem acesso liberado? Consulte preços e faça pedidos no Mercos.</p>
+            <p className="home-closing-description">Vai montar ou ampliar a seção de churrasco? Comece pelos catálogos. Se já tem os itens em mente e acesso liberado, monte o pedido na loja B2B.</p>
           </div>
           <div className="home-closing-actions">
             <Button asChild className="home-button home-button--primary">

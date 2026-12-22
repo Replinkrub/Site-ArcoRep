@@ -8,7 +8,6 @@ export const responsiveImageSources: Record<string, string> = {
   "/catalog/covers/prime-grill.webp": "/responsive/catalog/covers/prime-grill-320.webp 320w, /responsive/catalog/covers/prime-grill-480.webp 480w, /responsive/catalog/covers/prime-grill-640.webp 640w, /catalog/covers/prime-grill.webp 1200w",
   "/field/ativacao-original.webp": "/responsive/field/ativacao-original-320.webp 320w, /responsive/field/ativacao-original-480.webp 480w, /field/ativacao-original.webp 600w",
   "/field/estoque-cantagallo.webp": "/responsive/field/estoque-cantagallo-320.webp 320w, /responsive/field/estoque-cantagallo-480.webp 480w, /field/estoque-cantagallo.webp 720w",
-  "/field/exposicao-original.webp": "/responsive/field/exposicao-original-320.webp 320w, /field/exposicao-original.webp 455w",
   "/method-execution.webp": "/responsive/method-execution-320.webp 320w, /responsive/method-execution-480.webp 480w, /method-execution.webp 900w",
   "/method-origin.webp": "/responsive/method-origin-320.webp 320w, /responsive/method-origin-480.webp 480w, /responsive/method-origin-640.webp 640w, /method-origin.webp 1280w",
   "/method-pdv.webp": "/responsive/method-pdv-320.webp 320w, /responsive/method-pdv-480.webp 480w, /responsive/method-pdv-640.webp 640w, /method-pdv.webp 1280w",

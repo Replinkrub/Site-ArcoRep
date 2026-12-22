@@ -5,7 +5,7 @@ import SiteImage from "@/components/site-image";
 import Link from "@/components/site-link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
-import { BookOpen, Menu, ShoppingBag, UserPlus, X } from "lucide-react";
+import { BookOpen, Menu, MessageCircle, ShoppingBag, UserPlus, X } from "lucide-react";
 import { useHeroHeader } from "@/components/home/use-hero-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -24,7 +24,7 @@ import { attendanceUrl } from "@/lib/attendance";
 const links = [
   { label: "Catálogos", href: "/catalogos" },
   { label: "Representadas", href: "/representadas" },
-  { label: "Para sua loja", href: "/#mercados" },
+  { label: "Como comprar", href: "/#como-comprar" },
   { label: "A ARCO", href: "/quem-somos" },
   { label: "Calculadora de preço", href: "/calculadora" },
   { label: "Atendimento", href: "/atendimento" },
@@ -56,10 +56,10 @@ export function SiteHeader({ variant = "default" }: { variant?: "default" | "hom
 
         <div className="global-actions">
           <Button asChild className="global-whatsapp">
-            <Link href="/catalogos"><BookOpen /> Ver catálogos</Link>
+            <Link href={attendanceUrl("mix")}><MessageCircle /> Montar meu mix</Link>
           </Button>
           <Button asChild variant="outline" className="global-ecommerce">
-            <a href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer" aria-label="Já tenho acesso: fazer pedido no Mercos" title="Para clientes com acesso liberado no Mercos">Fazer pedido</a>
+            <a href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer" aria-label="Já tenho acesso: fazer pedido no Mercos" title="Para clientes com acesso liberado no Mercos">Loja B2B</a>
           </Button>
         </div>
 
