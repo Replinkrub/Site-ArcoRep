@@ -11,6 +11,7 @@ type SiteLinkProps = Omit<ComponentPropsWithoutRef<"a">, "href"> & {
 const SiteLink = forwardRef<HTMLAnchorElement, SiteLinkProps>(function SiteLink(
   { prefetch: _prefetch, ...props }, ref,
 ) {
+  void _prefetch;
   return <a {...props} ref={ref} />;
 });
 

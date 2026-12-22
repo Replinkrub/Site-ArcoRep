@@ -3,11 +3,8 @@ import { siteOrigin } from "@/lib/seo";
 
 import SiteImage from "@/components/site-image";
 import Link from "@/components/site-link";
-import {
-  ArrowRight,
-} from "lucide-react";
-
-import { BrandLogoRail } from "@/components/catalog/brand-logo-rail";
+import { Storefront } from "@/components/storefront/storefront";
+import { activeCampaign } from "@/db/campaigns";
 import { HomeMotion } from "@/components/home/home-motion";
 import { FieldVideo } from "@/components/home/field-video";
 import { PartnerPhotoGrid } from "@/components/home/partner-photo-grid";
@@ -17,8 +14,6 @@ import { arcoContact } from "@/lib/catalog-data";
 import { attendanceUrl } from "@/lib/attendance";
 import { responsiveImage } from "@/lib/responsive-images";
 import { SiteFooter } from "@/components/site-footer";
-import { BuyingPaths } from "@/components/buying-paths";
-import { SiteHeader } from "@/components/site-header";
 import { MarketsSection, WhyArco } from "@/components/brand-discovery";
 
 export const metadata: Metadata = {
@@ -239,64 +234,15 @@ const process = [
 const methodWideSizes = "700px";
 const methodPortraitSizes = "(max-width: 760px) 200px, (max-width: 959px) 50vw, 600px";
 
-export default function Home() {
+export const dynamic = "force-dynamic";
+
+export default async function Home() {
+  const campaign = await activeCampaign();
   return (
     <main id="inicio" className="itgen-home min-h-screen">
       <HomeMotion />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationData).replace(/</g, "\\u003c") }} />
-      <SiteHeader variant="home" />
-
-      <section className="home-hero" aria-labelledby="home-hero-title" data-scroll-scene="hero">
-        <div className="home-header-clearance" aria-hidden="true" />
-        <SiteImage
-          src="/category-execution.webp"
-          srcSet="/category-execution-768.webp 768w, /category-execution-1024.webp 1024w, /category-execution.webp 1600w"
-          sizes="(max-width: 640px) 1200px, 100vw"
-          width={1600}
-          height={900}
-          fetchPriority="high"
-          alt="Seção churrasco em loja, com temperos Cantagallo e acessórios expostos em prateleiras"
-          className="home-hero-image home-hero-image--retail"
-        />
-        <div className="home-hero-overlay" />
-        <div className="home-hero-grid" aria-hidden="true" />
-
-        <div className="page-shell home-hero-content">
-          <p className="home-kicker home-kicker--light" data-header-anchor>Representação comercial em Pernambuco</p>
-          <h1 id="home-hero-title">
-            Monte a seção de churrasco da sua loja.
-          </h1>
-          <p>
-            Sais, farofas, molhos, acessórios e equipamentos. A ARCO ajuda supermercados, açougues e empórios de Pernambuco a escolher o que vender, como expor e quando repor.
-          </p>
-          <div className="home-hero-actions">
-            <Button asChild className="home-button home-button--primary">
-              <Link href="/catalogos">Explorar catálogos</Link>
-            </Button>
-            <a href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer" className={buttonVariants({ variant: "outline", className: "home-button home-button--ghost" })}>Entrar na loja B2B</a>
-          </div>
-          <div className="home-hero-access"><a href={arcoContact.registrationUrl} target="_blank" rel="noopener noreferrer">Primeira compra? Solicite acesso</a><Link href="/#como-comprar">Como funciona</Link></div>
-          <small className="home-hero-eligibility">Desde 2018 em Pernambuco · Atendimento a empresas com CNPJ.</small>
-        </div>
-
-      </section>
-
-      <BuyingPaths />
-
-      <section id="portfolio" className="home-portfolio home-section" data-reveal="fade">
-        <div className="page-shell">
-          <header className="home-centered-heading">
-            <p className="home-kicker"><span /> Representadas <span /></p>
-            <h2>Do tempero ao equipamento.</h2>
-            <p>Compare as marcas por linha ou busque um produto nos catálogos. Preços e condições ficam na loja B2B.</p>
-          </header>
-        </div>
-        <BrandLogoRail variant="home" />
-        <div className="page-shell home-portfolio-link">
-          <Link prefetch={true} href="/representadas">Conhecer as representadas</Link>
-          <Link prefetch={true} href="/catalogos">Ver todos os catálogos</Link>
-        </div>
-      </section>
+      <Storefront campaign={campaign} />
 
       <MarketsSection />
 
