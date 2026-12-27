@@ -98,7 +98,7 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
         <div className="page-shell">
           <p className="section-eyebrow">Representadas ARCO</p>
           <h1 id="catalog-title">Todos os catálogos. Um só lugar.</h1>
-          <p>Abra os PDFs sem cadastro. Consulte preços e faça pedidos na loja B2B.</p>
+          <p>Leia os catálogos aqui ou baixe os PDFs sem cadastro. Consulte preços e faça pedidos na loja B2B.</p>
         </div>
       </section>
       <section id="catalogos" className="catalog-explorer-section">

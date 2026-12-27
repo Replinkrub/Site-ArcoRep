@@ -154,7 +154,7 @@ export const catalogFaq = [
   {
     question: "Como recebo o catálogo de uma marca?",
     answer:
-      "Escolha a marca em Catálogos e abra o PDF desejado, sem cadastro. Você pode salvar o arquivo pelo navegador.",
+      "Escolha a marca em Catálogos e abra o catálogo sem cadastro. Role para ler, use a lupa para ampliar ou toque em PDF para baixar o arquivo.",
   },
   {
     question: "A ARCO vende para pessoa física?",

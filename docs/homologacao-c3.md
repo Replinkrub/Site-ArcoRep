@@ -32,3 +32,6 @@ Neste primeiro painel, os três produtos fotografados ficam vinculados à campan
 - Revisar os produtos que podem ser expostos, suas fotos e a atualização de itens desativados. Confirmar com uma conta autorizada o acesso do novo lojista e do cliente atual ao Mercos. Não concluir pedido comercial em teste.
 - Confirmar a hospedagem definitiva, o domínio, o plano de cópia e restauração, o desempenho e o uso em aparelhos reais. Preservar os registros de e-mail. Submeter a versão à aprovação de Toni.
 - Para produção, aplicar o código ao projeto original mantendo o manifesto e as variáveis daquele ambiente. A versão 71 é a referência de retorno. A restauração da vitrine no painel afeta a campanha do próprio ambiente, sem alterar outra instalação.
+
+## Leitor móvel
+O desenvolvimento e a compilação usam pdftoppm (Poppler no PATH) para gerar as páginas JPEG a partir dos PDFs ativos e sharp para medir as dimensões. O primeiro build gera as imagens em public/catalog/pages, ignoradas pelo Git e incluídas nos arquivos estáticos do deploy. Execute node scripts/catalog-pages.mjs após trocar PDFs e versione lib/catalog-pages.json. Use um novo nome de arquivo a cada edição.

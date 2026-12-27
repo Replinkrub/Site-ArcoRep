@@ -151,11 +151,11 @@ assert.equal(new URL(support.props.href, "https://example.test").searchParams.ge
 const { CatalogAccessButton } = load("components/catalog/catalog-access-button.tsx");
 for (const brand of catalogBrands) {
   const links = nodes(render(CatalogAccessButton, { brand })).filter(node => node.type === "a");
-  assert.deepEqual(links.map(node => node.props.href), brand.catalogs.map(file => file.href));
-  assert.ok(links.every(node => node.props.target === "_blank" && node.props.href.endsWith(".pdf")));
+  assert.deepEqual(links.map(node => node.props.href), brand.catalogs.map(file => "/catalogos/" + path.basename(file.href, ".pdf")));
+  assert.ok(links.every(node => !node.props.target));
   reset();
   const card = cards(render(CatalogExplorer, {})).find(node => node.props.brand.slug === brand.slug);
   assert.ok(card);
   assert.ok(nodes(card.type(card.props)).some(node => node.type === CatalogAccessButton));
 }
-console.log("Discovery checks passed: brand pages, product scopes, direct PDF links, market filters and contextual support.");
+console.log("Discovery checks passed: brand pages, product scopes, internal reader links, market filters and contextual support.");

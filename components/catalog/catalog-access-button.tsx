@@ -12,8 +12,8 @@ export function CatalogAccessButton({ brand, label = "Ver catálogo", className 
     const title = brand.catalogs.length > 1 ? file.title : label;
     return (
       <Button asChild className={className} key={file.href}>
-        <a href={file.href} target="_blank" rel="noopener noreferrer"
-          aria-label={title + " · " + brand.name + " (PDF, abre em nova aba)"}>
+        <a href={"/catalogos/" + file.href.split("/").pop()!.slice(0, -4)}
+          aria-label={title + " · " + brand.name + " (ler no site)"}>
           <FileText aria-hidden="true" />{title}
         </a>
       </Button>

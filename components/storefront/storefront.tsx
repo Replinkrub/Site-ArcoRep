@@ -221,7 +221,7 @@ export function Storefront({ campaign }: { campaign: Campaign }) {
         </div>
         <div className={s.info}>
           <span>Explore sem cadastro e salve sua lista. Preços e pedidos na loja B2B.</span>
-          <a href="/catalogos">Catálogos das marcas</a>
+          <Link href="/catalogos">Catálogos das marcas</Link>
         </div>
       </section>
       <section id="como-comprar" className={s.buy}>
