@@ -6,6 +6,7 @@ import { SiteHeader } from "@/components/site-header";
 import { resolveCatalogSelection } from "@/lib/brand-pages";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/catalogos" },
   title: "Catálogos para lojistas | ARCO Representações",
   description:
     "Catálogos de alimentos, acessórios, utensílios de madeira e equipamentos para churrasco. Consulte as representadas e planeje seu pedido com a ARCO.",

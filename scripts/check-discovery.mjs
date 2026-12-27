@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-// Verify real routing, filters and access preferences without production writes
+// Verify real routing, filters and direct catalog links without production writes
 // or a browser. Component trees below do not verify CSS or visual layout.
 const root = fileURLToPath(new URL("../", import.meta.url));
 const requirePackage = createRequire(path.join(root, "package.json"));
@@ -21,6 +21,8 @@ const hooks = {
   useMemo: fn => fn(), lazy: () => "dialog", Suspense: "suspense",
 };
 const mocks = {
+  "@/components/storefront/storefront": { BrandProducts: "brand-products" },
+  "@/db/campaigns": { activeCampaign: async () => ({ items: [] }) },
   react: hooks, "react/jsx-runtime": { jsx, jsxs: jsx, Fragment: "fragment" },
   "next/navigation": { notFound: () => { throw new Error("not-found"); }, redirect: destination => { throw new Error(`redirect:${destination}`); } },
   "lucide-react": new Proxy({}, { get: (_, name) => String(name) }),
@@ -84,6 +86,7 @@ for (const brand of catalogBrands) {
   const props = { params, searchParams: Promise.resolve({}) };
   const tree = await brandPage.default(props);
   const elements = nodes(tree);
+  assert.ok(elements.some(node => node.type === "brand-products" && node.props.slug === brand.slug));
   assert.equal(elements.filter(node => node.type === "h1").length, 1);
   assert.ok(elements.some(node => node.type === "a" && node.props.href === "/catalogos"), "Each landing has a direct all-catalog link");
   assert.ok(elements.some(node => node.type?.name === "CatalogAccessButton" && node.props.brand.slug === brand.slug), "Catalog opens on the landing without a mandatory redirect");
@@ -141,35 +144,18 @@ assert.equal(cards(tree).length, catalogBrands.length, "Clear returns to every c
 nodes(tree).find(node => node.props?.id === "catalog-market-filter").props.onChange({ target: { value: "alimentacao" } });
 tree = render(CatalogExplorer);
 assert.deepEqual(cards(tree).map(node => node.props.brand.slug), brandsForMarket("alimentacao").map(brand => brand.slug));
-const selectedCard = cards(tree)[0];
-const cardTree = selectedCard.type(selectedCard.props);
-nodes(cardTree).find(node => node.type === "button").props.onClick({ currentTarget: { focus() {} } });
-tree = render(CatalogExplorer);
-assert.equal(nodes(tree).find(node => node.type === "dialog").props.initialSegment, markets.find(item => item.slug === "alimentacao").segment);
+const support = nodes(tree).find(node => node.type === "a" && node.props.href?.startsWith("/atendimento?"));
+assert.equal(new URL(support.props.href, "https://example.test").searchParams.get("segmento"),
+  markets.find(item => item.slug === "alimentacao").segment);
 
-// Both the catalog hub and the optional landings read the same anonymous
-// preference. No name, WhatsApp or CNPJ is persisted in the browser.
-const store = new Map();
-const originalStorage = globalThis.localStorage;
-globalThis.localStorage = { getItem: key => store.get(key) ?? null, setItem: (key, value) => store.set(key, value), removeItem: key => store.delete(key) };
-try {
-  const access = load("lib/catalog-access.ts");
-  access.rememberCatalogAccess("contact");
-  assert.equal(access.rememberedCatalogAccess(), "contact");
-  const { CatalogAccessButton } = load("components/catalog/catalog-access-button.tsx");
-  for (const brand of catalogBrands.slice(0, 2)) {
-    reset();
-    let button = render(CatalogAccessButton, { brand });
-    nodes(button).find(node => node.type === "button").props.onClick({ currentTarget: { focus() {} } });
-    button = render(CatalogAccessButton, { brand });
-    assert.equal(nodes(button).find(node => node.type === "dialog").props.access, "contact", "Another brand does not ask for identification again");
-  }
-  const saved = JSON.parse([...store.values()][0]);
-  assert.deepEqual(Object.keys(saved).sort(), ["access", "expiresAt"]);
-  access.forgetCatalogAccess();
-  assert.equal(access.rememberedCatalogAccess(), null);
-  store.set("arco-catalog-access-v1", "broken-json");
-  assert.equal(access.rememberedCatalogAccess(), null);
-} finally { if (originalStorage === undefined) delete globalThis.localStorage; else globalThis.localStorage = originalStorage; }
-
-console.log(`Discovery checks passed: ${catalogBrands.length} active brand pages, Cantagallo original assets and purchase paths, retired-brand redirect, market filters, contextual contact links and shared anonymous access preference.`);
+const { CatalogAccessButton } = load("components/catalog/catalog-access-button.tsx");
+for (const brand of catalogBrands) {
+  const links = nodes(render(CatalogAccessButton, { brand })).filter(node => node.type === "a");
+  assert.deepEqual(links.map(node => node.props.href), brand.catalogs.map(file => "/catalogos/" + path.basename(file.href, ".pdf")));
+  assert.ok(links.every(node => !node.props.target));
+  reset();
+  const card = cards(render(CatalogExplorer, {})).find(node => node.props.brand.slug === brand.slug);
+  assert.ok(card);
+  assert.ok(nodes(card.type(card.props)).some(node => node.type === CatalogAccessButton));
+}
+console.log("Discovery checks passed: brand pages, product scopes, internal reader links, market filters and contextual support.");

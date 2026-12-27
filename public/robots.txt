@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /api/
+Disallow: /comercial/
+
+Sitemap: https://arco-representacoes.antonioaquino.chatgpt.site/sitemap.xml

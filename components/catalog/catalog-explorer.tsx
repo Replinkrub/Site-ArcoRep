@@ -4,7 +4,7 @@ import SiteImage from "@/components/site-image";
 
 import Link from "@/components/site-link";
 
-import { lazy, Suspense, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import {
   ArrowRight,
   MessageCircle,
@@ -19,8 +19,7 @@ import { NativeSelect } from "@/components/ui/native-select";
 import { brandPages, brandPath, getMarket, markets } from "@/lib/brand-pages";
 import { attendanceUrl } from "@/lib/attendance";
 import { responsiveImage } from "@/lib/responsive-images";
-import { rememberedCatalogAccess, type CatalogAccess } from "@/lib/catalog-access";
-import type { CatalogContact } from "@/lib/catalog-inquiry";
+import { CatalogAccessButton } from "./catalog-access-button";
 import {
   arcoContact,
   catalogBrands,
@@ -28,9 +27,7 @@ import {
   type CatalogBrand,
 } from "@/lib/catalog-data";
 
-const CatalogAccessDialog = lazy(() => import("./catalog-access-dialog"));
-
-function BrandCard({ brand, market, onOpen }: { brand: CatalogBrand; market?: string; onOpen: (brand: CatalogBrand, trigger: HTMLButtonElement) => void }) {
+function BrandCard({ brand, market }: { brand: CatalogBrand; market?: string }) {
   return (
       <article id={`brand-${brand.slug}`} className="catalog-brand-card">
         <div className={`catalog-brand-cover${brand.coverImage ? " catalog-brand-cover--photo" : ""}`}>
@@ -56,9 +53,7 @@ function BrandCard({ brand, market, onOpen }: { brand: CatalogBrand; market?: st
           <span className="catalog-card-category">{brand.categories.map(category => catalogCategories.find(item => item.value === category)?.label).join(" · ")}</span>
           <p>{brand.description}</p>
           <div className="catalog-brand-actions">
-            <Button type="button" className="catalog-open-button" onClick={event => onOpen(brand, event.currentTarget)} aria-label={`Ver ${brand.catalogs.length > 1 ? "catálogos" : "catálogo"} de ${brand.name}`}>
-              {brand.catalogs.length > 1 ? "Ver catálogos (2)" : "Ver catálogo"}<ArrowRight aria-hidden="true" />
-            </Button>
+            <CatalogAccessButton brand={brand} className="catalog-open-button" />
             <Link className="catalog-brand-learn" href={`${brandPath(brand)}${market ? `?mercado=${market}` : ""}`}>Conhecer a marca <ArrowRight aria-hidden="true" /></Link>
           </div>
 
@@ -77,9 +72,6 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
   const [brandFilter, setBrandFilter] = useState(initialBrand);
   const [marketFilter, setMarketFilter] = useState(initialMarket);
   const market = getMarket(marketFilter);
-  const [selected, setSelected] = useState<{ brand: CatalogBrand; access: CatalogAccess | null; trigger: HTMLButtonElement } | null>(null);
-  const [contact, setContact] = useState<CatalogContact | null>(null);
-
   const filteredBrands = useMemo(() => {
     const normalized = normalize(query.trim());
     return catalogBrands.filter((brand) => {
@@ -106,7 +98,7 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
         <div className="page-shell">
           <p className="section-eyebrow">Representadas ARCO</p>
           <h1 id="catalog-title">Todos os catálogos. Um só lugar.</h1>
-          <p>Escolha uma marca para visualizar ou baixar o PDF. Use os filtros se quiser encontrar linhas para o seu negócio.</p>
+          <p>Leia os catálogos aqui ou baixe os PDFs sem cadastro. Consulte preços e faça pedidos na loja B2B.</p>
         </div>
       </section>
       <section id="catalogos" className="catalog-explorer-section">
@@ -171,9 +163,7 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
           {filteredBrands.length ? (
             <div className="catalog-brand-grid" data-count={filteredBrands.length}>
               {filteredBrands.map((brand) => (
-                <BrandCard key={brand.slug} brand={brand} market={market?.slug} onOpen={(brand, button) => {
-                  setSelected({ brand, access: rememberedCatalogAccess() ?? (contact ? "contact" : null), trigger: button });
-                }} />
+                <BrandCard key={brand.slug} brand={brand} market={market?.slug} />
               ))}
             </div>
           ) : (
@@ -199,10 +189,6 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
         </div>
       </section>
 
-      {selected && <Suspense fallback={<p className="catalog-opening-status" role="status">Carregando acesso ao catálogo…</p>}>
-        <CatalogAccessDialog key={selected.brand.slug} brand={selected.brand} access={selected.access} contact={contact} initialSegment={market?.segment} onContactSaved={setContact} trigger={selected.trigger} onClose={() => setSelected(null)} />
-      </Suspense>}
-
       <section className="catalog-faq">
         <div className="page-shell catalog-faq-grid">
           <div>
@@ -220,11 +206,11 @@ export function CatalogExplorer({ initialBrand = "", initialMarket = "" }: { ini
           <div>
             <p>Primeiro pedido com a ARCO</p>
             <h2>Vamos escolher o mix para sua loja?</h2>
-            <span className="catalog-final-description">Abra o catálogo de uma marca e deixe seu contato para conversar sobre produtos e condições. Já tem cadastro? Faça seu pedido no Mercos.</span>
+            <span className="catalog-final-description">Conte o que sua loja procura e receba orientação da ARCO. Já tem cadastro? Faça seu pedido no Mercos.</span>
           </div>
           <div className="catalog-final-actions">
             <Button asChild className="catalog-contact-cta">
-              <a href="#catalogos">Escolher uma marca</a>
+              <Link href={attendanceUrl("mix", brandFilter || undefined, market?.segment)}>Solicitar orientação</Link>
             </Button>
             <a className="catalog-final-registration" href={arcoContact.orderPlatformUrl} target="_blank" rel="noopener noreferrer">Já tenho acesso: fazer pedido</a>
             <a className="catalog-final-registration" href={arcoContact.registrationUrl} target="_blank" rel="noreferrer">

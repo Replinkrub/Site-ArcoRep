@@ -9,3 +9,10 @@ export async function commercialOwner() {
   const user = await getChatGPTUser();
   return isCommercialOwner(user) ? user : null;
 }
+
+export function campaignRole(user: ChatGPTUser | null) {
+  if (!user?.userId || !user.email) return null;
+  if (isCommercialOwner(user)) return "owner";
+  const editors = (env.ARCO_CAMPAIGN_EDITORS || "").split(",").map(value => value.trim().toLowerCase());
+  return editors.includes(user.email.toLowerCase()) ? "editor" : null;
+}

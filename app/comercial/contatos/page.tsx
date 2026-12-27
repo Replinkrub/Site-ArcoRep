@@ -23,7 +23,7 @@ async function ContactList({ before, cursor }: { before?: string; cursor?: strin
     const last = rows.at(-1);
     return <>
       <header className={styles.header}><div><p className="section-eyebrow">Área comercial · acesso restrito</p><h1>Contatos recebidos.</h1><p>Interesses nos catálogos e demandas de atendimento, do mais recente para o mais antigo.</p></div>
-        <div className={styles.actions}><a href="/api/contatos/exportar" download>Exportar CSV</a><Link href="/comercial/contatos">Atualizar lista</Link></div></header>
+        <div className={styles.actions}><Link href="/comercial/campanhas">Campanhas</Link><a href="/api/contatos/exportar" download>Exportar CSV</a><Link href="/comercial/contatos">Atualizar lista</Link></div></header>
       <p className={styles.note}>A exportação inclui os 10.000 contatos mais recentes. Os dados ficam disponíveis somente para a conta proprietária da ARCO.</p>
       {rows.length ? <div className={styles.list}>{rows.map(row => {
         const brand = catalogBrands.find(brand => brand.slug === row.brand)?.name ?? "Mais de uma marca / não definida";

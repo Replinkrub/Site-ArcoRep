@@ -50,3 +50,9 @@ tsconfig.tsbuildinfo
 /.codex/
 /outputs/
 /work/
+
+# Generated from active PDFs by scripts/catalog-pages.mjs
+/public/catalog/pages/
+
+# Content-hashed display variants
+/public/delivery/

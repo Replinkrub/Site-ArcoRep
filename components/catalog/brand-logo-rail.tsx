@@ -13,10 +13,9 @@ import { brandPath } from "@/lib/brand-pages";
 
 type BrandLogoRailProps = {
   variant?: "catalog" | "home";
-  onBrandSelect?: (slug: string) => void;
 };
 
-export function BrandLogoRail({ variant = "catalog", onBrandSelect }: BrandLogoRailProps) {
+export function BrandLogoRail({ variant = "catalog" }: BrandLogoRailProps) {
   const viewportRef = useRef<HTMLDivElement>(null);
   const [paused, setPaused] = useState(false);
   useLogoScroll(viewportRef, paused);
@@ -41,26 +40,11 @@ export function BrandLogoRail({ variant = "catalog", onBrandSelect }: BrandLogoR
                 const content = (
                   <>
                     <span className="catalog-logo-art">
-                      {brand.logo && <SiteImage src={brand.railLogo ?? brand.logo} alt="" loading={copy === 0 ? "eager" : "lazy"} decoding="async" />}
+                      {brand.logo && <SiteImage src={brand.railLogo ?? brand.logo} alt="" loading="lazy" fetchPriority="low" decoding="async" />}
                     </span>
                     <span className="catalog-logo-name">{brand.name}</span>
                   </>
                 );
-
-                if (onBrandSelect) {
-                  return (
-                    <button
-                      key={brand.slug}
-                      className={`catalog-logo-item catalog-logo-item--${brand.slug}`}
-                      type="button"
-                      onClick={() => onBrandSelect(brand.slug)}
-                      aria-label={copy === 1 ? undefined : `Ir para ${brand.name}`}
-                      tabIndex={copy === 1 ? -1 : undefined}
-                    >
-                      {content}
-                    </button>
-                  );
-                }
 
                 return (
                   <Link
