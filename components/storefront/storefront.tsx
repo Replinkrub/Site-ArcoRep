@@ -11,6 +11,7 @@ import {
   UserPlus,
   ReceiptText,
 } from "lucide-react";
+import delivery from "@/lib/delivery-images.json";
 import SiteImage from "@/components/site-image";
 import Link from "@/components/site-link";
 import { BrandLogoRail } from "@/components/catalog/brand-logo-rail";
@@ -142,17 +143,17 @@ export function Storefront({ campaign }: { campaign: Campaign }) {
         <article className={s.campaign}>
           <SiteImage
             className={s.shelf}
-            src="/category-execution-1024.webp"
+            src={delivery["/category-execution-1024.webp"]}
             alt=""
             width={1024}
             height={576}
             fetchPriority="high"
           />
           <div className={s.packs} aria-hidden="true">
-            {["sweet-chilli-original", "farofa-costela", "sal-parrilla-original"].map((pack) => (
+            {(["sweet-chilli-original", "farofa-costela", "sal-parrilla-original"] as const).map((pack) => (
               <SiteImage
                 key={pack}
-                src={"/brands/cantagallo/" + pack + ".webp"}
+                src={delivery[`/brands/cantagallo/${pack}.webp`]}
                 alt=""
                 width={260}
                 height={320}
@@ -178,7 +179,12 @@ export function Storefront({ campaign }: { campaign: Campaign }) {
               onClick={() => browse(h.category)}
               aria-label={"Explorar " + h.title.toLowerCase() + " " + h.brand}
             >
-              <SiteImage src={"/catalog/covers/" + h.image + ".webp"} alt="" width={600} height={340} />
+              <SiteImage
+                src={delivery[`/catalog/covers/${h.image}.webp:800`]}
+                srcSet={`${delivery[`/catalog/covers/${h.image}.webp:480`]} 480w, ${delivery[`/catalog/covers/${h.image}.webp:800`]} 800w`}
+                sizes="(max-width: 900px) 45vw, (max-width: 1280px) 30vw, 380px"
+                alt="" width={800} height={600}
+              />
               <span className={s.kicker}>{h.brand}</span>
               <strong>{h.title}</strong>
               <span>Explorar linha</span>

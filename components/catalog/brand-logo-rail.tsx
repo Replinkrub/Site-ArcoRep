@@ -40,7 +40,7 @@ export function BrandLogoRail({ variant = "catalog" }: BrandLogoRailProps) {
                 const content = (
                   <>
                     <span className="catalog-logo-art">
-                      {brand.logo && <SiteImage src={brand.railLogo ?? brand.logo} alt="" loading={copy === 0 ? "eager" : "lazy"} decoding="async" />}
+                      {brand.logo && <SiteImage src={brand.railLogo ?? brand.logo} alt="" loading="lazy" fetchPriority="low" decoding="async" />}
                     </span>
                     <span className="catalog-logo-name">{brand.name}</span>
                   </>

@@ -1,19 +1,14 @@
-"use client";
-
-import { getImageProps, type ImageProps } from "next/image";
 import { createElement, type ComponentProps } from "react";
+import delivery from "@/lib/delivery-images.json";
 
-type SiteImageProps = Omit<ComponentProps<"img">, "src" | "alt" | "width" | "height"> & {
+type SiteImageProps = Omit<ComponentProps<"img">, "src" | "alt"> & {
   src: string;
   alt: string;
-  width?: ImageProps["width"];
-  height?: ImageProps["height"];
 };
 
-/** Variants are generated at build time; keep their srcSet and existing CSS crops. */
-export default function SiteImage({ srcSet, sizes, loading = "eager", ...props }: SiteImageProps) {
-  const { props: imageProps } = getImageProps({ ...props, loading, unoptimized: true });
-  // Vinext's Image drops sizes when unoptimized. Its props API lets us retain
-  // both responsive attributes without adding a wrapper or changing the layout.
-  return createElement("img", { ...imageProps, srcSet, sizes });
+// The build produces the variants. No client image loader or remote optimizer.
+// Set sizes and srcSet before src to avoid fetching the fallback on Safari.
+export default function SiteImage({ src, srcSet, sizes, loading = "eager", decoding = "async", ...props }: SiteImageProps) {
+  const url = src === "/logo-arco-reverse.svg" ? delivery[src] : src;
+  return createElement("img", { ...props, loading, decoding, sizes, srcSet, src: url });
 }

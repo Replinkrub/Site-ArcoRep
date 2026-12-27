@@ -38,6 +38,14 @@ for (const href of files) {
   dimensions[id] = [];
   for (let i = 1; i <= pages; i++) {
     const {width, height} = await sharp(dir + "/" + i + ".jpg").metadata();
+    // One mobile rendition per page, loaded only at normal zoom.
+    const preview = dir + "/" + i + "-mobile.webp";
+    if (!existsSync(preview)) {
+      const buffer = await sharp(dir + "/" + i + ".jpg")
+        .resize({width: 1000, withoutEnlargement: true})
+        .webp({quality: 86, smartSubsample: true}).toBuffer();
+      writeFileSync(preview,buffer);
+    }
     dimensions[id].push([width,height]);
   }
 }

@@ -11,5 +11,5 @@
 .stack[data-zoom="true"] {width:min(200%,1800px)}
 .stack figure {margin:0;background:white;min-width:0}
 .stack img {width:100%;height:auto}
-.stack img:not([hidden]) + a,.stack img[hidden] {display:none}
+.stack picture:not([hidden]) + a,.stack picture[hidden] {display:none}
 .stack a {display:block;padding:24px;text-align:center;color:#0747a0;text-decoration:underline}

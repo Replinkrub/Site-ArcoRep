@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import delivery from "@/lib/delivery-images.json";
 import { siteOrigin } from "@/lib/seo";
 
 import SiteImage from "@/components/site-image";
@@ -308,7 +309,7 @@ export default async function Home() {
               </figure>
               <figure className="home-about-evidence-photo home-about-evidence-photo--display">
                 <span className="home-about-evidence-photo-window">
-                  <SiteImage src="/field/secao-churrasco-poster.jpg" alt="Prateleira com sais, molhos e temperos organizados na seção churrasco" width={576} height={1024} loading="lazy" decoding="async" />
+                  <SiteImage src={delivery["/field/secao-churrasco-poster.jpg"]} alt="Prateleira com sais, molhos e temperos organizados na seção churrasco" width={576} height={1024} loading="lazy" decoding="async" />
                 </span>
                 <figcaption>Exposição no PDV</figcaption>
               </figure>

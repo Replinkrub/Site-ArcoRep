@@ -36,9 +36,20 @@ export function CatalogReader({ name, pdf, folder, pages }: {
         <div className={styles.stack} data-zoom={zoom}>
           {pages.map(([width,height], i) => (
             <figure key={i}>
-              <SiteImage width={width} height={height} src={`/catalog/pages/${folder}/${i+1}.jpg`}
-                alt={`${name}, página ${i+1}`} loading={i === 0 ? "eager" : "lazy"}
-                onError={event => { event.currentTarget.hidden = true; }} />
+              <picture>
+                <source type="image/webp" media={zoom ? "not all" : "(max-width: 600px)"}
+                  srcSet={`/catalog/pages/${folder}/${i+1}-mobile.webp`} />
+                <SiteImage width={width} height={height} src={`/catalog/pages/${folder}/${i+1}.jpg`}
+                  alt={`${name}, página ${i+1}`} loading={i === 0 ? "eager" : "lazy"}
+                  fetchPriority={i === 0 ? "high" : "auto"}
+                  onError={event => {
+                    const image = event.currentTarget;
+                    const picture = image.closest("picture");
+                    if (image.currentSrc.endsWith("-mobile.webp")) {
+                      picture?.querySelector("source")?.setAttribute("media", "not all");
+                    } else if (picture) picture.hidden = true;
+                  }} />
+              </picture>
               <a href={pdf}>Não foi possível carregar a página {i+1}. Abrir PDF original</a>
             </figure>
           ))}

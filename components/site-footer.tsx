@@ -11,7 +11,7 @@ export function SiteFooter() {
       <div className="page-shell global-footer-grid">
         <div>
           <Link prefetch={true} href="/" className="global-logo global-logo--footer" aria-label="ARCO">
-            <SiteImage src="/logo-arco-reverse.svg" alt="" width={640} height={640} />
+            <SiteImage loading="lazy" src="/logo-arco-reverse.svg" alt="" width={640} height={640} />
           </Link>
           <p>
             Desde 2018 no varejo de Pernambuco. Especialistas na seção churrasco.
@@ -50,7 +50,7 @@ export function SiteFooter() {
       </div>
       <div className="page-shell global-footer-bottom">
         <span>© 2026 ARCO.</span>
-        <span className="footer-credit">Desenvolvido por <span className="footer-credit-brand"><SiteImage src="/replink-owl.webp" alt="" width={27} height={27} /> replink</span></span>
+        <span className="footer-credit">Desenvolvido por <span className="footer-credit-brand"><SiteImage loading="lazy" src="/replink-owl.webp" alt="" width={27} height={27} /> replink</span></span>
         <span>Pernambuco</span>
       </div>
     </footer>

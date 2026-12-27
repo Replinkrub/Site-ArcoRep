@@ -6,6 +6,7 @@ const [command, ...args] = process.argv.slice(2);
 if (!["dev", "build"].includes(command)) throw new Error("Expected dev or build.");
 const managedLinux = readExecutionProfile() === "managed-linux";
 await import("./catalog-pages.mjs");
+await import("./delivery-images.mjs");
 
 if (managedLinux && command === "build") {
   const result = spawnSync("bash", [

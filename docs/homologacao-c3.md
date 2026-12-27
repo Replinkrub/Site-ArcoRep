@@ -35,3 +35,20 @@ Neste primeiro painel, os três produtos fotografados ficam vinculados à campan
 
 ## Leitor móvel
 O desenvolvimento e a compilação usam pdftoppm (Poppler no PATH) para gerar as páginas JPEG a partir dos PDFs ativos e sharp para medir as dimensões. O primeiro build gera as imagens em public/catalog/pages, ignoradas pelo Git e incluídas nos arquivos estáticos do deploy. Execute node scripts/catalog-pages.mjs após trocar PDFs e versione lib/catalog-pages.json. Use um novo nome de arquivo a cada edição.
+
+## Desempenho móvel • 27/12/2026
+
+Comparação da compilação local com a versão 3 de homologação (ee5d530). Tamanhos em bytes de arquivo, sem compressão HTTP. No navegador local, a 390 pixels e escala 1, os dois cartões da home usaram as versões de 480 px. Em maior densidade podem usar as de 800 px.
+
+| Verificação | Antes | Agora |
+| --- | ---: | ---: |
+| Imagens distintas da home solicitadas sem carregamento adiado, incluindo pôster | 14 | 7 |
+| Bytes dessas imagens a 390 px, escala 1 | 640385 | 179024 |
+| JavaScript na marcação inicial da home, URLs únicas | 564034 | 518847 |
+| Bytes das 127 páginas dos seis catálogos, leitura normal no celular | 28315351 | 11902266 |
+
+Para reproduzir a comparação de imagens, somar os tamanhos dos arquivos distintos de imagens imediatas no HTML, selecionando o candidato adequado em srcSet e desconsiderando duplicação de preload. Não se trata do tráfego total de uma sessão. O navegador pode antecipar imagens próximas da área visível. As páginas de catálogo são carregadas sob demanda, sem baixar todas na entrada. Em telas de até 600 px com WebP, o leitor usa imagens de até 1000 px e mantém as JPEG originais para ampliação e o PDF para download.
+
+A compilação regenera public/delivery e as variantes móveis via sharp. Execute node scripts/check-delivery.mjs para verificar os arquivos e versione lib/delivery-images.json quando os originais mudarem. Os nomes de arquivo de catálogo devem continuar contendo o prefixo do SHA-256 do PDF. As regras em public/_headers cobrem apenas arquivos estáticos. Não aplicar a páginas dinâmicas, contatos, autenticação ou respostas da API.
+
+Antes do aceite de desempenho em campo, medir no Android e na rede do lojista o tempo de abertura, a troca de páginas e o retorno da lista. A simulação local não mede a latência da hospedagem.
