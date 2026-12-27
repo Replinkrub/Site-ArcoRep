@@ -33,7 +33,7 @@ const highlights = [
   { brand: "Monte Novo", title: "Tábuas e utensílios", image: "monte-novo", category: "madeira" },
 ] as const;
 
-export function Storefront({ campaign }: { campaign: Campaign }) {
+function usePortfolio() {
   const [screen, setScreen] = useState<Screen | null>(null);
   const [ids, setIds] = useState<string[]>([]);
   const [persistent, setPersistent] = useState(true);
@@ -59,6 +59,32 @@ export function Storefront({ campaign }: { campaign: Campaign }) {
     }
   }
   const browse = (scope: Scope = "all", query = "") => setScreen({ kind: "catalog", scope, query });
+  return { screen, setScreen, ids, persistent, save, browse };
+}
+
+export function BrandProducts({ slug, campaign }: { slug: string; campaign: Campaign }) {
+  const { screen, setScreen, ids, persistent, save, browse } = usePortfolio();
+  const items = campaign.items.filter(id => id.startsWith(slug + "/"));
+  return (
+    <>
+      <button type="button" className="discovery-catalog-button brand-products" onClick={() => browse({ brand: slug })}>
+        Ver produtos
+      </button>
+      {items.length > 0 && (
+        <button type="button" className="brand-contact-button" onClick={() => browse("selection")}>
+          Seleção da campanha
+        </button>
+      )}
+      {screen && (
+        <CatalogDialog first={screen} campaign={{ ...campaign, items }} ids={ids} save={save}
+          persistent={persistent} close={() => setScreen(null)} navigation={[]} />
+      )}
+    </>
+  );
+}
+
+export function Storefront({ campaign }: { campaign: Campaign }) {
+  const { screen, setScreen, ids, persistent, save, browse } = usePortfolio();
   const ask = (context: string) => setScreen({ kind: "contact", context });
   const link = (kind: "entrar" | "acesso", from: string, label: string, className?: string) => (
     <a className={className} href={mercosUrl(kind, from)} target="_blank" rel="noopener noreferrer">
@@ -235,10 +261,10 @@ export function Storefront({ campaign }: { campaign: Campaign }) {
           <p className={s.kicker}>Representadas</p>
           <h2 id="marcas-titulo">Conheça nossas marcas</h2>
           <div className={s.info}>
-            Escolha uma marca para ver suas linhas.<Link href="/representadas">Todas as representadas</Link>
+            Escolha uma marca para conhecer seus produtos e catálogos.<Link href="/representadas">Todas as representadas</Link>
           </div>
         </div>
-        <BrandLogoRail variant="home" onBrandSelect={(brand) => browse({ brand })} />
+        <BrandLogoRail variant="home" />
       </section>
       <section id="ferramentas" className={s.tools}>
         <div className={s.wrap}>

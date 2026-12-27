@@ -11,7 +11,7 @@ A candidata de 22/12/2026 usa o site publicado na versão 71, identificada por `
 
 ## Vitrine
 
-A nova home usa os componentes React em `components/storefront` e os arquivos de mídia do próprio site. A galeria, os catálogos PDF, as páginas das marcas, a calculadora e o atendimento continuam nas rotas anteriores. A busca não exige cadastro. O fluxo existente de identificação para abrir PDFs permanece separado.
+A nova home usa os componentes React em `components/storefront` e os arquivos de mídia do próprio site. A galeria, os catálogos PDF, as páginas das marcas, a calculadora e o atendimento continuam nas rotas anteriores. A busca não exige cadastro. As logos da home abrem as páginas das marcas. Os seis PDFs das cinco marcas ativas abrem sem identificação. A ArtMill oferece dois links. O atendimento é opcional. A página de cada marca permite consultar seus produtos e os itens dela na campanha vigente, quando houver.
 
 O arquivo `lib/portfolio.json` contém uma seleção revisada. Em 22/12/2026, a consulta ao Mercos encontrou os 115 códigos nas respectivas representadas. Há quatro linhas adicionais sem código, sob consulta. As descrições de ADM Metais usam nomes comerciais curtos. Não há dados de clientes, preços, estoque ou tabelas comerciais nessa seleção. A correspondência de código e marca não certifica a situação ativa de um item. Não existe sincronização automática nesta entrega.
 

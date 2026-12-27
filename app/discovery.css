@@ -56,6 +56,7 @@
 .brand-hero-copy > p:not(.section-eyebrow) { color: #cfdded; font-size: 1rem; line-height: 1.7; max-width: 49ch; }
 .brand-hero-copy .brand-market-context { margin-top: 1rem; color: #8acbff; font-size: .875rem; }
 .brand-hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.75rem; }
+.brand-products { cursor: pointer; font-weight: 600; font-size: .9375rem; }
 .brand-contact-button { display: inline-flex; justify-content: center; align-items: center; gap: .6rem; min-height: 46px; padding: .75rem 1rem; border: 1px solid #8cb6e366; border-radius: 5px; font-size: .875rem; color: white; line-height: 1.4; }
 .brand-contact-button:hover { background: #ffffff0d; border-color: #91caff; }
 .brand-hero-media { position: relative; aspect-ratio: 1.12; overflow: hidden; border-radius: 6rem .5rem .5rem .5rem; background: #e9f0fa; margin: 0; }

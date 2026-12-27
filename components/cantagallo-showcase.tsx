@@ -48,7 +48,7 @@ export function CantagalloShowcase({ brand, market }: Props) {
             ))}
           </div>
           <div className="cantagallo-catalog-action">
-            <CatalogAccessButton brand={brand} segment={market?.segment} label="Ver catálogo completo" className="discovery-catalog-button" />
+            <CatalogAccessButton brand={brand} label="Ver catálogo completo" className="discovery-catalog-button" />
             <p>Consulte a disponibilidade das linhas com a ARCO.</p>
           </div>
         </div>

@@ -154,7 +154,7 @@ export const catalogFaq = [
   {
     question: "Como recebo o catálogo de uma marca?",
     answer:
-      "Em Catálogos, escolha a marca e toque em Ver catálogo. Se já compra com a ARCO, confirme e acesse. No primeiro contato, informe os dados de contato e da empresa. Depois, visualize ou baixe o PDF no site.",
+      "Escolha a marca em Catálogos e abra o PDF desejado, sem cadastro. Você pode salvar o arquivo pelo navegador.",
   },
   {
     question: "A ARCO vende para pessoa física?",

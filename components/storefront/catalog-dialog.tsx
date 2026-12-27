@@ -375,8 +375,8 @@ export function CatalogDialog({ first, campaign, ids, save, close, persistent, n
             <span role="status">
               {results.length} {results.length === 1 ? "resultado" : "resultados"}
             </span>
-            <a href={brandSlug ? "/representadas/" + brandSlug : "/catalogos"}>
-              {brandSlug ? "Página da marca" : "Catálogos"}
+            <a href={brandSlug ? "/catalogos?marca=" + brandSlug : "/catalogos"}>
+              {brandSlug ? "Catálogos da marca" : "Catálogos"}
             </a>
           </div>
           {results.length ? (
